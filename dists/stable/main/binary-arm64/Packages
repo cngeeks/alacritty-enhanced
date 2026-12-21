@@ -1,0 +1,15 @@
+Package: alacritty-enhanced
+Version: 0.18.0-enhanced.1
+Architecture: arm64
+Maintainer: cngeeks <cngeeks@gmail.com>
+Depends: libc6, libfontconfig1, libfreetype6, libgcc-s1, libgl1, libxcb1, libxkbcommon0
+Filename: pool/main/a/alacritty-enhanced/alacritty-enhanced_0.18.0-enhanced.1_arm64.deb
+Size: 9876184
+MD5sum: 0baf435e605a53f9d53a253d0b402a6a
+SHA1: 3d6cffc07e784bce77cbac4b38a36b271189b9b5
+SHA256: 812581cf304f2d76630bbe9abcd614c9aaad8a9c3f9d11d320e6572199535a29
+Section: x11
+Priority: optional
+Description: Alacritty Enhanced terminal emulator
+ Modified fork of Alacritty with OS and host-specific configuration imports.
+
