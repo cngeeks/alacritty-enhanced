@@ -2,7 +2,15 @@
     <img width="200" alt="Alacritty Logo" src="https://raw.githubusercontent.com/alacritty/alacritty/master/extra/logo/compat/alacritty-term%2Bscanlines.png">
 </p>
 
-<h1 align="center">Alacritty - A fast, cross-platform, OpenGL terminal emulator</h1>
+<h1 align="center">Alacritty Enhanced</h1>
+
+Alacritty Enhanced is a maintained fork of [Alacritty](https://github.com/alacritty/alacritty).
+It keeps the `alacritty` command and the existing `alacritty` configuration
+directory. Import paths may use `${ALACRITTY_OS}` and `${HOST_NAME}`.
+See [ENHANCED.md](./ENHANCED.md) for the differences, release builds, and
+upstream sync steps.
+
+
 
 <p align="center">
   <img alt="Alacritty - A fast, cross-platform, OpenGL terminal emulator"

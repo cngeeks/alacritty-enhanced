@@ -1,5 +1,6 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-   <Package Name="Alacritty" UpgradeCode="87c21c74-dbd5-4584-89d5-46d9cd0c40a7" Language="1033" Codepage="1252" Version="0.18.0-dev" Manufacturer="Alacritty" InstallerVersion="200">
+   <!-- Modified for Alacritty Enhanced. UpgradeCode is unique to this fork. -->
+   <Package Name="Alacritty Enhanced" UpgradeCode="284FAECE-87B0-49B4-96F0-8C4FFF7C560D" Language="1033" Codepage="1252" Version="0.18.0" Manufacturer="Alacritty Enhanced" InstallerVersion="200">
       <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
       <Icon Id="AlacrittyIco" SourceFile=".\alacritty\windows\alacritty.ico" />
       <WixVariable Id="WixUILicenseRtf" Value=".\alacritty\windows\wix\license.rtf" />
@@ -16,44 +17,44 @@
       <!-- Application binaries -->
       <DirectoryRef Id="AlacrittyProgramFiles">
          <Component Id="AlacrittyExe">
-            <File Id="AlacrittyExeFile" Source=".\target\release\alacritty.exe" Name="alacritty.exe" KeyPath="yes" />
+            <File Id="AlacrittyExeFile" Source=".\target\release\alacritty-enhanced.exe" Name="alacritty-enhanced.exe" KeyPath="yes" />
          </Component>
       </DirectoryRef>
       <DirectoryRef Id="AlacrittyProgramMenu">
          <!-- Application shortcut -->
-         <Component Id="AlacrittyShortcut" Guid="aa36e61a-23cd-4383-b744-2f78e912f0dc">
-            <Shortcut Id="AlacrittyShortcutFile" Name="Alacritty" Description="A cross-platform, GPU-accelerated terminal emulator" Target="[AlacrittyProgramFiles]alacritty.exe" />
+         <Component Id="AlacrittyShortcut" Guid="39F04258-BFF5-4295-A341-8F9FE943452A">
+            <Shortcut Id="AlacrittyShortcutFile" Name="Alacritty Enhanced" Description="A cross-platform, GPU-accelerated terminal emulator" Target="[AlacrittyProgramFiles]alacritty-enhanced.exe" />
             <RemoveFolder Id="AlacrittyProgramMenu" On="uninstall" />
-            <RegistryValue Root="HKCU" Key="Software\Microsoft\Alacritty" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+            <RegistryValue Root="HKCU" Key="Software\Microsoft\AlacrittyEnhanced" Name="installed" Type="integer" Value="1" KeyPath="yes" />
          </Component>
       </DirectoryRef>
       <DirectoryRef Id="AlacrittyProgramFiles">
          <!-- Add to PATH -->
-         <Component Id="ModifyPathEnv" Guid="edf0b679-9eb6-46f7-a5d1-5160f30acb34" KeyPath="yes">
+         <Component Id="ModifyPathEnv" Guid="E2B339B6-0C78-46CC-A229-463E73522569" KeyPath="yes">
             <Environment Id="PathEnv" Value="[AlacrittyProgramFiles]" Name="PATH" Permanent="no" Part="first" Action="set" System="yes" />
          </Component>
       </DirectoryRef>
       <StandardDirectory Id="ProgramFiles64Folder">
-         <Directory Id="AlacrittyProgramFiles" Name="Alacritty" />
+         <Directory Id="AlacrittyProgramFiles" Name="Alacritty Enhanced" />
       </StandardDirectory>
       <StandardDirectory Id="ProgramMenuFolder">
-         <Directory Id="AlacrittyProgramMenu" Name="Alacritty" />
+         <Directory Id="AlacrittyProgramMenu" Name="Alacritty Enhanced" />
       </StandardDirectory>
       <!-- Add context menu -->
-      <Component Id="ContextMenu" Guid="449f9121-f7b9-41fe-82da-52349ea8ff91" Directory="TARGETDIR">
-         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\Open Alacritty here\command">
-            <RegistryValue Type="string" Value='[AlacrittyProgramFiles]alacritty.exe --working-directory "%v"' KeyPath="yes" />
+      <Component Id="ContextMenu" Guid="FA5BC81D-3DB6-4010-8936-07602BD95BEF" Directory="TARGETDIR">
+         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\Open Alacritty Enhanced here\command">
+            <RegistryValue Type="string" Value='[AlacrittyProgramFiles]alacritty-enhanced.exe --working-directory "%v"' KeyPath="yes" />
          </RegistryKey>
-         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\Open Alacritty here">
-            <RegistryValue Type="string" Name="Icon" Value="[AlacrittyProgramFiles]alacritty.exe" />
+         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\Open Alacritty Enhanced here">
+            <RegistryValue Type="string" Name="Icon" Value="[AlacrittyProgramFiles]alacritty-enhanced.exe" />
          </RegistryKey>
       </Component>
-      <Component Id="ContextMenuFolder" Guid="69483b38-a267-433f-9395-60827963347a" Directory="TARGETDIR">
-         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\Open Alacritty here\command">
-            <RegistryValue Type="string" Value='[AlacrittyProgramFiles]alacritty.exe --working-directory "%v"' KeyPath="yes" />
+      <Component Id="ContextMenuFolder" Guid="6DAB2581-481D-4979-B9A1-7A1641ECB7AD" Directory="TARGETDIR">
+         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\Open Alacritty Enhanced here\command">
+            <RegistryValue Type="string" Value='[AlacrittyProgramFiles]alacritty-enhanced.exe --working-directory "%v"' KeyPath="yes" />
          </RegistryKey>
-         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\Open Alacritty here">
-            <RegistryValue Type="string" Name="Icon" Value="[AlacrittyProgramFiles]alacritty.exe" />
+         <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\Open Alacritty Enhanced here">
+            <RegistryValue Type="string" Name="Icon" Value="[AlacrittyProgramFiles]alacritty-enhanced.exe" />
          </RegistryKey>
       </Component>
    </Package>

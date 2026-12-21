@@ -150,7 +150,13 @@ fn migrate_imports(
 
     // Migrate each import.
     for import in imports.into_iter().filter_map(|item| item.as_str()) {
-        let normalized_path = config::normalize_import(path, import);
+        let Some(expanded) = config::import_vars::expand_import(import) else {
+            if options.dry_run {
+                println!("Skipping migration for import without HOST_NAME: {import}");
+            }
+            continue;
+        };
+        let normalized_path = config::normalize_import(path, expanded);
 
         if !normalized_path.exists() {
             if options.dry_run {

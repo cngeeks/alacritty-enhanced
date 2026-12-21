@@ -40,6 +40,14 @@ This section documents the *[general]* table of the configuration file.
 	to the user's home directory starting with _~/_, or paths relative from the
 	current config file.
 
+	Alacritty Enhanced expands two placeholders in import paths, and only in
+	import paths. _${ALACRITTY_OS}_ becomes _macos_, _linux_, _windows_, or
+	_bsd_. _${HOST_NAME}_ becomes the machine label used for host-specific
+	files. The host label prefers _ALACRITTY_HOST_NAME_, then _HOST_NAME_, then
+	the platform host name. Addresses, numeric labels, and _localhost_ are
+	ignored. If no usable host label exists, that import is skipped. Other
+	placeholders, including _${HOME}_, are left unchanged.
+
 	Example:
 		import = [++
 	_"~/.config/alacritty/base16-dark.toml"_,++

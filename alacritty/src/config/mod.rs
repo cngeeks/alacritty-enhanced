@@ -16,6 +16,7 @@ pub mod cursor;
 pub mod debug;
 pub mod font;
 pub mod general;
+pub(crate) mod import_vars;
 pub mod monitor;
 pub mod scrolling;
 pub mod selection;
@@ -299,7 +300,16 @@ pub fn imports(
 
     for import in imports {
         let path = match import {
-            Value::String(path) => PathBuf::from(path),
+            Value::String(path) => match import_vars::expand_import(path) {
+                Some(expanded) => PathBuf::from(expanded),
+                None => {
+                    info!(
+                        target: LOG_TARGET_CONFIG,
+                        "Skipping import {path}: HOST_NAME is unavailable"
+                    );
+                    continue;
+                },
+            },
             _ => {
                 import_paths.push(Err("Invalid import element type: expected path string".into()));
                 continue;

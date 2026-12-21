@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-TryExec=alacritty
-Exec=alacritty
+TryExec=alacritty-enhanced
+Exec=alacritty-enhanced
 Icon=Alacritty
 Terminal=false
 Categories=System;TerminalEmulator;
 
-Name=Alacritty
+Name=Alacritty Enhanced
 GenericName=Terminal
 Comment=A fast, cross-platform, OpenGL terminal emulator
 StartupNotify=true
@@ -15,4 +15,4 @@ Actions=New;
 
 [Desktop Action New]
 Name=New Terminal
-Exec=alacritty
+Exec=alacritty-enhanced
