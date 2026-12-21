@@ -57,9 +57,9 @@ System Settings, Privacy & Security.
 Debian and Ubuntu:
 
 ```sh
-curl -fsSL https://cngeeks.github.io/alacritty-enhanced/alacritty-enhanced.asc \
+curl -fsSL https://raw.githubusercontent.com/cngeeks/alacritty-enhanced/gh-pages/alacritty-enhanced.asc \
   | sudo gpg --dearmor -o /usr/share/keyrings/alacritty-enhanced.gpg
-echo "deb [signed-by=/usr/share/keyrings/alacritty-enhanced.gpg] https://cngeeks.github.io/alacritty-enhanced stable main" \
+echo "deb [signed-by=/usr/share/keyrings/alacritty-enhanced.gpg] https://raw.githubusercontent.com/cngeeks/alacritty-enhanced/gh-pages stable main" \
   | sudo tee /etc/apt/sources.list.d/alacritty-enhanced.list
 sudo apt update
 sudo apt install alacritty-enhanced
