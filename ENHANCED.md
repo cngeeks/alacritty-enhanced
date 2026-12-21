@@ -51,8 +51,19 @@ macOS, after trusting the tap:
 brew install --cask cngeeks/tap/alacritty-enhanced
 ```
 
-The macOS build is not signed or notarized. On first launch, allow it in
-System Settings, Privacy & Security.
+The macOS build is not signed or notarized. Homebrew marks the downloaded
+app with the quarantine attribute, and macOS then blocks the app and the
+`alacritty-enhanced` command. After installation, clear those attributes:
+
+```sh
+xattr -cr /Applications/Alacritty-Enhanced.app
+```
+
+`xattr -c` removes the extended attributes, and `-r` applies that to the
+whole app bundle. This removes the quarantine flag, so the security check
+no longer blocks launch. It does not sign or notarize the app. Run the
+same command again after a reinstall or upgrade, because Homebrew marks
+the new copy again.
 
 Debian and Ubuntu:
 
