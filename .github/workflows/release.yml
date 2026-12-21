@@ -3,6 +3,12 @@ name: Release
 on:
   push:
     tags: ["v*-enhanced.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to attach the macOS DMG to
+        required: true
+        default: v0.18.0-enhanced.2
 
 permissions:
   contents: write
@@ -19,13 +25,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "Alacritty Enhanced ${GITHUB_REF_NAME}" \
-            --notes "Alacritty Enhanced ${GITHUB_REF_NAME}"
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists"
+          else
+            gh release create "$tag" \
+              --title "Alacritty Enhanced ${tag}" \
+              --notes "Alacritty Enhanced ${tag}"
+          fi
 
   macos:
     needs: prepare
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
@@ -40,11 +51,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME}"
+          tag="${{ github.event.inputs.tag || github.ref_name }}"
           mv ./target/release/osx/Alacritty-Enhanced.dmg "./Alacritty-Enhanced-${tag}.dmg"
           gh release upload "$tag" "./Alacritty-Enhanced-${tag}.dmg" --clobber
 
   windows:
+    if: github.event_name == 'push'
     needs: prepare
     strategy:
       matrix:
@@ -79,6 +91,7 @@ jobs:
           gh release upload "$tag" "./Alacritty-Enhanced-${tag}-${{ matrix.arch }}-installer.msi" --clobber
 
   linux:
+    if: github.event_name == 'push'
     needs: prepare
     strategy:
       matrix:
