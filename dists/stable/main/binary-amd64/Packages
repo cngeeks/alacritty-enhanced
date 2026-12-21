@@ -1,13 +1,13 @@
 Package: alacritty-enhanced
-Version: 0.18.0-enhanced.2
+Version: 0.18.0-enhanced.4
 Architecture: amd64
 Maintainer: cngeeks <cngeeks@gmail.com>
 Depends: libc6, libfontconfig1, libfreetype6, libgcc-s1, libgl1, libxcb1, libxkbcommon0
-Filename: pool/main/a/alacritty-enhanced/alacritty-enhanced_0.18.0-enhanced.2_amd64.deb
-Size: 9994546
-MD5sum: fbebc01f5ade622e8eed8f1fa5719c06
-SHA1: 311d29ae3869f0afec214601e888df23f801a5af
-SHA256: 9b16d882e2662380278ea7e06f5d40c073f2f147cddf6c031956048ecebf4645
+Filename: pool/main/a/alacritty-enhanced/alacritty-enhanced_0.18.0-enhanced.4_amd64.deb
+Size: 9991628
+MD5sum: 02482efd883861c7ebee66ba07b68f0b
+SHA1: 8104bce68051c486f2c8c2ab629878e49175e0c4
+SHA256: 2f8dc111b1d0436604a4bf68bf94ecfe096c8f1ee4fcf9ace949c077eeeb62c8
 Section: x11
 Priority: optional
 Description: Alacritty Enhanced terminal emulator
