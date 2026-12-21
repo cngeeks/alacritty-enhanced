@@ -169,7 +169,7 @@ This section documents the *[window]* table of the configuration file.
 
 	Window title.
 
-	Default: _"Alacritty"_
+	Default: _"Alacritty Enhanced"_
 
 *dynamic_title* = _true_ | _false_
 
@@ -183,7 +183,7 @@ This section documents the *[window]* table of the configuration file.
 
 	On Wayland, *general* is used as _app\_id_ and *instance* is ignored.
 
-	Default: { instance = _"Alacritty"_, general = _"Alacritty"_ }
+	Default: { instance = _"Alacritty-Enhanced"_, general = _"Alacritty-Enhanced"_ }
 
 *decorations_theme_variant* = _"Dark"_ | _"Light"_ | _"None"_
 

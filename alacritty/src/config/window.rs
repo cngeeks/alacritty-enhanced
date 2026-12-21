@@ -13,8 +13,11 @@ use alacritty_config_derive::{ConfigDeserialize, SerdeReplace};
 use crate::config::LOG_TARGET_CONFIG;
 use crate::config::ui_config::{Delta, Percentage};
 
-/// Default Alacritty name, used for window title and class.
-pub const DEFAULT_NAME: &str = "Alacritty";
+/// Default window title.
+pub const DEFAULT_NAME: &str = "Alacritty Enhanced";
+
+/// Default window class and Wayland app_id.
+pub const DEFAULT_CLASS: &str = "Alacritty-Enhanced";
 
 #[derive(ConfigDeserialize, Serialize, Debug, Clone, PartialEq)]
 pub struct WindowConfig {
@@ -215,7 +218,7 @@ impl Class {
 
 impl Default for Class {
     fn default() -> Self {
-        Self::new(DEFAULT_NAME, DEFAULT_NAME)
+        Self::new(DEFAULT_CLASS, DEFAULT_CLASS)
     }
 }
 

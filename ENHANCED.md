@@ -7,6 +7,9 @@ Alacritty project.
 
 - Configuration imports expand `${ALACRITTY_OS}` and `${HOST_NAME}`.
 - The application name is Alacritty Enhanced.
+- The default window title is `Alacritty Enhanced`.
+- The default window class and Wayland app_id are `Alacritty-Enhanced`, so the
+  desktop icon stays separate from official Alacritty.
 - The command installed by the packages is `alacritty-enhanced`.
 - The configuration directory stays `alacritty`, so existing
   `~/.config/alacritty/alacritty.toml` files keep working.
@@ -41,7 +44,7 @@ git merge upstream/master
 ```
 
 Resolve conflicts, then push `enhanced`. Release tags use the form
-`v0.18.0-enhanced.1`.
+`v0.18.0-enhanced.<n>`.
 
 ## Install
 

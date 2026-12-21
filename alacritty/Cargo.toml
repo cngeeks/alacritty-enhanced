@@ -1,6 +1,6 @@
 [package]
 name = "alacritty"
-version = "0.18.0-enhanced.2"
+version = "0.18.0-enhanced.3"
 authors = ["Christian Duerr <contact@christianduerr.com>", "Joe Wilm <joe@jwilm.com>"]
 license = "Apache-2.0"
 description = "Alacritty Enhanced, a fast, cross-platform, OpenGL terminal emulator"

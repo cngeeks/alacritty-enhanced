@@ -55,7 +55,7 @@ set of features with high performance.
 
 	On Wayland the general class sets the _app\_id_, while the instance class is ignored.
 
-	Default: _Alacritty,Alacritty_
+	Default: _Alacritty-Enhanced,Alacritty-Enhanced_
 
 *-e, --command* _<COMMAND>..._
 
@@ -96,7 +96,7 @@ set of features with high performance.
 
 	Defines the window title.
 
-	Default: _Alacritty_
+	Default: _Alacritty Enhanced_
 
 *--working-directory* _<WORKING_DIRECTORY>_
 
